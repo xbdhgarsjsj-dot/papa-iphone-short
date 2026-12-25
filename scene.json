@@ -1,0 +1,827 @@
+{
+ "title": "PAPA KA PHONE?",
+ "subtitle": "EK BETE KI KAHANI",
+ "badge": "PART 1",
+ "style": {
+  "caption_fill": [245, 238, 230],
+  "caption_text": [15, 9, 6],
+  "caption_highlight": [245, 52, 29],
+  "title_fill": [245, 210, 42],
+  "title_text": [46, 30, 8],
+  "saturation": 1.16
+ },
+ "cast": {
+  "beta": {
+   "type": "human",
+   "kind": "boy",
+   "skin": "#FECFA8",
+   "hair": "#2A202B",
+   "hair_style": "spiky",
+   "outfit": "shirt",
+   "top": "#3565A8",
+   "bottom": "#4A5264",
+   "cuff": "#2C548E",
+   "stripe": "#699CE0",
+   "short_sleeve": true,
+   "manifest": "beta"
+  },
+  "papa": {
+   "type": "human",
+   "kind": "man",
+   "skin": "#EAB38F",
+   "hair": "#2B2229",
+   "hair_style": "short",
+   "outfit": "shirt",
+   "top": "#93BCDD",
+   "bottom": "#5C4D40",
+   "mustache": true,
+   "pocket": true,
+   "grey_temples": true,
+   "scale": 1.0,
+   "manifest": "papa"
+  },
+  "dost1": {
+   "type": "human",
+   "kind": "boy",
+   "skin": "#F7C199",
+   "hair": "#3A2822",
+   "hair_style": "bowl",
+   "outfit": "shirt",
+   "top": "#DF6B45",
+   "bottom": "#3E4A5E",
+   "cuff": "#C65532",
+   "scale": 0.93,
+   "manifest": "dost"
+  },
+  "dost2": {
+   "type": "human",
+   "kind": "boy",
+   "skin": "#F4BE94",
+   "hair": "#221E28",
+   "hair_style": "short",
+   "outfit": "shirt",
+   "top": "#4F9B66",
+   "bottom": "#554D5C",
+   "cuff": "#3E7F52",
+   "glasses": true,
+   "scale": 0.95,
+   "manifest": "dost"
+  }
+ },
+ "shots": [
+  {
+   "dur": 4.0,
+   "bg": "room_living_warm",
+   "transition": "cut",
+   "camera": {"from": 1.0, "to": 1.09, "focus": [540, 1120]},
+   "props": [
+    {"type": "window", "x": 160, "y": 890, "scale": 0.88},
+    {"type": "sofa", "x": 540, "y": 1220, "scale": 0.95},
+    {"type": "table", "x": 540, "y": 1330, "z": 1290, "scale": 0.82},
+    {"type": "broken_phone", "x": 540, "y": 1190, "z": 1295, "scale": 0.42},
+    {"type": "flower_pot", "x": 960, "y": 1260, "scale": 0.85}
+   ],
+   "actors": [
+    {
+     "id": "beta",
+     "x": 330,
+     "y": 1380,
+     "scale": 0.92,
+     "expr": "happy",
+     "gestures": [[0.2, "explain"], [1.8, "reach"], [2.6, "rest"]]
+    },
+    {
+     "id": "papa",
+     "x": 750,
+     "y": 1370,
+     "scale": 1.0,
+     "face": "left",
+     "pocket_phone": true,
+     "expr": "happy",
+     "hold": "broken_phone",
+     "gestures": [[2.6, "explain"], [3.85, "rest"]]
+    }
+   ],
+   "lines": [
+    {"start": 0.05, "end": 2.55, "text": "Bete ne papa se iPhone maanga. Papa bole,"},
+    {"who": "papa", "start": 2.72, "end": 3.85, "text": "Agle mahine dila dunga."}
+   ]
+  },
+  {
+   "dur": 3.15,
+   "bg": "room_living_warm",
+   "transition": "push_h",
+   "camera": {"from": 1.05, "to": 1.16, "focus": [540, 1120]},
+   "props": [
+    {"type": "calendar_months", "x": 190, "y": 840, "scale": 0.95, "label": "HAR MAHINA", "sub": "PHIR WAIT"},
+    {"type": "table", "x": 540, "y": 1320, "z": 1290, "scale": 0.9},
+    {"type": "broken_phone", "x": 540, "y": 1190, "z": 1295, "scale": 0.56},
+    {"type": "photo_frame", "x": 890, "y": 860, "scale": 0.85}
+   ],
+   "actors": [
+    {
+     "id": "papa",
+     "x": 360,
+     "y": 1375,
+     "scale": 1.0,
+     "expr": "sad",
+     "hold": "broken_phone",
+     "gestures": [[0.4, "hold"], [2.6, "rest"]]
+    },
+    {
+     "id": "beta",
+     "x": 750,
+     "y": 1385,
+     "scale": 0.92,
+     "face": "left",
+     "expr": "sad",
+     "gestures": [[0.7, "sad"]]
+    }
+   ],
+   "lines": [
+    {"start": 0.25, "end": 3.0, "text": "Lekin har mahine papa ka wahi toota hua phone rehta."}
+   ]
+  },
+  {
+   "dur": 4.8,
+   "bg": "street_friends",
+   "transition": "push",
+   "camera": {"from": 1.0, "to": 1.1, "focus": [540, 1120]},
+   "props": [
+    {"type": "tree", "x": 120, "y": 1160, "scale": 0.85},
+    {"type": "house", "x": 650, "y": 1140, "scale": 0.72},
+    {"type": "lamp_post", "x": 960, "y": 1180, "scale": 0.9},
+    {"type": "bush", "x": 560, "y": 1170, "scale": 0.85}
+   ],
+   "actors": [
+    {
+     "id": "dost1",
+     "x": 240,
+     "y": 1370,
+     "scale": 0.88,
+     "expr": "laugh",
+     "hold": "new_iphone",
+     "gestures": [[0.3, "point"], [3.6, "rest"]]
+    },
+    {
+     "id": "dost2",
+     "x": 470,
+     "y": 1375,
+     "scale": 0.9,
+     "expr": "smug",
+     "hold": "new_iphone",
+     "gestures": [[0.5, "hold"], [3.8, "rest"]]
+    },
+    {
+     "id": "beta",
+     "x": 800,
+     "y": 1385,
+     "scale": 0.92,
+     "face": "left",
+     "expr": "neutral",
+     "exprs": [[2.3, "sad"]],
+     "hold": "broken_phone",
+     "gestures": [[0.4, "think"], [2.4, "sad"]]
+    }
+   ],
+   "lines": [
+    {"start": 0.25, "end": 4.6, "text": "Beta doston ke naye iPhone dekhta aur apne papa ka purana phone dekhkar udaas ho jaata."}
+   ]
+  },
+  {
+   "dur": 3.2,
+   "bg": "room_living_warm",
+   "transition": "flash",
+   "camera": {"from": 1.07, "to": 1.18, "focus": [520, 1100]},
+   "props": [
+    {"type": "window", "x": 160, "y": 890, "scale": 0.88},
+    {"type": "table", "x": 540, "y": 1320, "scale": 0.85},
+    {"type": "photo_frame", "x": 880, "y": 850, "scale": 0.85},
+    {"type": "flower_pot", "x": 950, "y": 1270, "scale": 0.82}
+   ],
+   "actors": [
+    {
+     "id": "beta",
+     "x": 340,
+     "y": 1380,
+     "scale": 0.94,
+     "expr": "angry",
+     "gestures": [[0.3, "point"], [1.35, "both_up"], [2.4, "point"]]
+    },
+    {
+     "id": "papa",
+     "x": 740,
+     "y": 1370,
+     "scale": 1.0,
+     "face": "left",
+     "pocket_phone": true,
+     "expr": "shocked",
+     "exprs": [[1.9, "sad"]],
+     "gestures": [[1.5, "sad"]]
+    }
+   ],
+   "lines": [
+    {"start": 0.2, "end": 1.25, "text": "Ek din gusse mein bol pada,"},
+    {"who": "beta", "start": 1.45, "end": 3.0, "text": "Aapko meri khushi ki koi parwah hi nahi!"}
+   ]
+  },
+  {
+   "dur": 3.35,
+   "bg": "house_front",
+   "transition": "tear",
+   "camera": {"from": 1.0, "to": 1.09, "focus": [550, 1120]},
+   "props": [
+    {"type": "house", "x": 220, "y": 1170, "scale": 0.95},
+    {"type": "tree", "x": 890, "y": 1160, "scale": 0.9},
+    {"type": "bush", "x": 620, "y": 1190, "scale": 0.85},
+    {"type": "flower_pot", "x": 110, "y": 1290, "scale": 0.85}
+   ],
+   "actors": [
+    {
+     "id": "beta",
+     "x": 240,
+     "y": 1375,
+     "scale": 0.9,
+     "expr": "angry",
+     "exprs": [[2.0, "neutral"]],
+     "gestures": [[0.4, "sad"]]
+    },
+    {
+     "id": "papa",
+     "x": 460,
+     "walk_to": 820,
+     "walk_time": [0.7, 3.2],
+     "y": 1375,
+     "scale": 0.98,
+     "pocket_phone": true,
+     "expr": "sad",
+     "holds": [[0.0, "broken_phone"], [0.9, "office_bag"]],
+     "gestures": [[0.1, "hold"], [0.8, "rest"]]
+    }
+   ],
+   "lines": [
+    {"start": 0.2, "end": 3.12, "text": "Papa chup rahe aur apna phone jeb mein rakhkar kaam par chale gaye."}
+   ]
+  },
+  {
+   "dur": 3.4,
+   "bg": "room_study",
+   "transition": "push_h",
+   "camera": {"from": 1.04, "to": 1.14, "focus": [540, 1120]},
+   "props": [
+    {"type": "window", "x": 180, "y": 880, "night": true, "scale": 0.85},
+    {"type": "table", "x": 620, "y": 1270, "z": 1270, "scale": 0.92},
+    {"type": "study_lamp", "x": 760, "y": 1120, "z": 1275, "scale": 0.8},
+    {"type": "broken_phone", "x": 580, "y": 1120, "z": 1280, "scale": 0.5}
+   ],
+   "actors": [
+    {
+     "id": "beta",
+     "x": 380,
+     "walk_to": 450,
+     "walk_time": [0.0, 1.0],
+     "y": 1380,
+     "scale": 0.95,
+     "expr": "neutral",
+     "exprs": [[1.7, "shocked"]],
+     "holds": [[1.4, "broken_phone"]],
+     "gestures": [[0.6, "reach"], [1.5, "hold"]]
+    }
+   ],
+   "lines": [
+    {"start": 0.2, "end": 3.2, "text": "Ek din bete ne papa ka phone uthaya toh usmein ek ajeeb cheez dekhi."}
+   ]
+  },
+  {
+   "dur": 2.15,
+   "bg": "closeup_wood",
+   "transition": "flash",
+   "camera": {"from": 1.0, "to": 1.1, "focus": [540, 1080]},
+   "props": [
+    {"type": "table", "x": 540, "y": 1440, "z": 1100, "scale": 1.4},
+    {"type": "gallery_screen", "x": 690, "y": 1220, "z": 1395, "scale": 0.98},
+    {"type": "study_lamp", "x": 920, "y": 780, "z": 1150, "scale": 0.78}
+   ],
+   "actors": [
+    {
+     "id": "beta",
+     "x": 270,
+     "y": 1385,
+     "scale": 0.94,
+     "expr": "shocked",
+     "gestures": [[0.2, "hold"]]
+    }
+   ],
+   "lines": [
+    {"start": 0.15, "end": 2.0, "text": "Gallery mein iPhone ki kai tasveerein thin."}
+   ]
+  },
+  {
+   "dur": 3.85,
+   "bg": "closeup_wood",
+   "transition": "push",
+   "camera": {"from": 1.02, "to": 1.13, "focus": [540, 1080]},
+   "props": [
+    {"type": "table", "x": 540, "y": 1440, "z": 1100, "scale": 1.4},
+    {"type": "savings_paper", "x": 690, "y": 1190, "z": 1395, "scale": 1.0},
+    {"type": "broken_phone", "x": 920, "y": 1270, "z": 1290, "scale": 0.45}
+   ],
+   "actors": [
+    {
+     "id": "beta",
+     "x": 270,
+     "y": 1385,
+     "scale": 0.94,
+     "expr": "shocked",
+     "exprs": [[2.0, "sad"]],
+     "gestures": [[0.2, "think"], [2.2, "sad"]]
+    }
+   ],
+   "lines": [
+    {"start": 0.15, "end": 3.68, "text": "Ek tasveer mein kaagaz tha jis par likha tha, Bete ke janmdin ke liye."}
+   ]
+  },
+  {
+   "dur": 2.85,
+   "bg": "closeup_wood",
+   "transition": "push_h",
+   "camera": {"from": 1.05, "to": 1.17, "focus": [560, 1100]},
+   "props": [
+    {"type": "table", "x": 540, "y": 1440, "z": 1100, "scale": 1.4},
+    {"type": "savings_paper", "x": 670, "y": 1180, "z": 1395, "scale": 1.02},
+    {"type": "coin_jar", "x": 920, "y": 1220, "z": 1290, "scale": 0.85}
+   ],
+   "actors": [
+    {
+     "id": "beta",
+     "x": 270,
+     "y": 1385,
+     "scale": 0.94,
+     "expr": "sad",
+     "tears": true,
+     "gestures": [[0.2, "hold"]]
+    }
+   ],
+   "lines": [
+    {"start": 0.15, "end": 2.65, "text": "Neeche har mahine ki chhoti-chhoti bachat ka hisaab tha."}
+   ]
+  },
+  {
+   "dur": 4.65,
+   "bg": "closeup_wood",
+   "transition": "tear",
+   "camera": {"from": 1.0, "to": 1.13, "focus": [550, 1080]},
+   "props": [
+    {"type": "table", "x": 540, "y": 1440, "z": 1100, "scale": 1.4},
+    {"type": "savings_paper_back", "x": 690, "y": 1170, "z": 1395, "scale": 1.02},
+    {"type": "broken_phone", "x": 920, "y": 1260, "z": 1290, "scale": 0.45}
+   ],
+   "actors": [
+    {
+     "id": "beta",
+     "x": 270,
+     "y": 1385,
+     "scale": 0.94,
+     "expr": "sad",
+     "tears": true,
+     "gestures": [[0.3, "think"], [2.4, "sad"]]
+    }
+   ],
+   "lines": [
+    {"start": 0.2, "end": 4.48, "text": "Lekin usi kaagaz ke peeche ek aur line likhi thi: Apna phone agli Diwali badlunga."}
+   ]
+  },
+  {
+   "dur": 2.6,
+   "bg": "room_living_warm",
+   "transition": "push_h",
+   "camera": {"from": 1.02, "to": 1.11, "focus": [540, 1140]},
+   "props": [
+    {"type": "doorway", "x": 910, "y": 1210, "scale": 0.92},
+    {"type": "table", "x": 450, "y": 1310, "z": 1290, "scale": 0.85},
+    {"type": "broken_phone", "x": 450, "y": 1170, "z": 1295, "scale": 0.42},
+    {"type": "office_bag", "x": 790, "y": 1330, "z": 1260, "scale": 0.55},
+    {"type": "window", "x": 160, "y": 890, "scale": 0.85}
+   ],
+   "actors": [
+    {
+     "id": "beta",
+     "x": 310,
+     "y": 1380,
+     "scale": 0.92,
+     "expr": "shocked",
+     "gestures": [[0.2, "hold"], [1.2, "rest"]]
+    },
+    {
+     "id": "papa",
+     "x": 810,
+     "walk_to": 670,
+     "walk_time": [0.5, 2.4],
+     "y": 1370,
+     "scale": 1.0,
+     "face": "left",
+     "expr": "happy",
+     "hold": "office_bag",
+     "gestures": [[0.6, "wave"]]
+    }
+   ],
+   "lines": [
+    {"start": 0.15, "end": 2.4, "text": "Beta kuch samajh paata usse pehle papa ghar aa gaye."}
+   ]
+  },
+  {
+   "dur": 2.55,
+   "bg": "room_birthday",
+   "transition": "flash",
+   "effect": "confetti",
+   "camera": {"from": 1.0, "to": 1.1, "focus": [540, 1140]},
+   "props": [
+    {"type": "birthday_bunting", "x": 540, "y": 430, "scale": 1.05},
+    {"type": "table", "x": 540, "y": 1320, "z": 1290, "scale": 0.95},
+    {"type": "iphone_box", "x": 540, "y": 1180, "z": 1295, "scale": 0.65},
+    {"type": "flower_pot", "x": 960, "y": 1270, "scale": 0.85}
+   ],
+   "actors": [
+    {
+     "id": "beta",
+     "x": 270,
+     "walk_to": 340,
+     "walk_time": [0.0, 1.5],
+     "y": 1380,
+     "scale": 0.92,
+     "expr": "happy",
+     "exprs": [[1.4, "shocked"]],
+     "gestures": [[0.5, "both_up"]]
+    },
+    {
+     "id": "papa",
+     "x": 790,
+     "y": 1370,
+     "scale": 1.0,
+     "face": "left",
+     "expr": "happy",
+     "gestures": [[0.4, "explain"]]
+    }
+   ],
+   "lines": [
+    {"start": 0.12, "end": 2.4, "text": "Janmdin aaya, table par naya iPhone rakha tha."}
+   ]
+  },
+  {
+   "dur": 2.95,
+   "bg": "room_birthday",
+   "transition": "push",
+   "camera": {"from": 1.04, "to": 1.14, "focus": [540, 1120]},
+   "props": [
+    {"type": "birthday_bunting", "x": 540, "y": 430, "scale": 1.05},
+    {"type": "table", "x": 540, "y": 1320, "z": 1290, "scale": 0.95},
+    {"type": "iphone_box", "x": 450, "y": 1185, "z": 1295, "scale": 0.62},
+    {"type": "broken_phone", "x": 680, "y": 1185, "z": 1295, "scale": 0.44}
+   ],
+   "actors": [
+    {
+     "id": "beta",
+     "x": 340,
+     "y": 1380,
+     "scale": 0.94,
+     "expr": "happy",
+     "exprs": [[1.5, "sad"]],
+     "hold": "new_iphone",
+     "gestures": [[0.2, "hold"], [1.6, "think"]]
+    },
+    {
+     "id": "papa",
+     "x": 780,
+     "y": 1370,
+     "scale": 1.0,
+     "face": "left",
+     "expr": "happy",
+     "gestures": [[0.3, "rest"]]
+    }
+   ],
+   "lines": [
+    {"start": 0.12, "end": 2.82, "text": "Bete ne dibba khola phir papa ke purane phone ko dekha."}
+   ]
+  },
+  {
+   "dur": 4.15,
+   "bg": "room_birthday",
+   "transition": "push_h",
+   "camera": {"from": 1.05, "to": 1.15, "focus": [540, 1120]},
+   "props": [
+    {"type": "birthday_bunting", "x": 540, "y": 430, "scale": 1.05},
+    {"type": "table", "x": 540, "y": 1320, "z": 1290, "scale": 0.95},
+    {"type": "iphone_box", "x": 480, "y": 1185, "z": 1295, "scale": 0.58},
+    {"type": "flower_pot", "x": 950, "y": 1270, "scale": 0.85}
+   ],
+   "actors": [
+    {
+     "id": "beta",
+     "x": 350,
+     "y": 1380,
+     "scale": 0.94,
+     "expr": "happy",
+     "hold": "new_iphone",
+     "gestures": [[0.2, "reach"], [2.0, "explain"], [3.9, "rest"]]
+    },
+    {
+     "id": "papa",
+     "x": 740,
+     "y": 1370,
+     "scale": 1.0,
+     "face": "left",
+     "expr": "shocked",
+     "exprs": [[2.4, "happy"]],
+     "gestures": [[1.2, "hold"]]
+    }
+   ],
+   "lines": [
+    {"start": 0.15, "end": 1.72, "text": "Usne iPhone papa ki taraf badha diya,"},
+    {"who": "beta", "start": 1.95, "end": 3.95, "text": "Papa, is baar aap apna phone badal lo."}
+   ]
+  },
+  {
+   "dur": 2.5,
+   "bg": "room_birthday",
+   "transition": "push",
+   "camera": {"from": 1.08, "to": 1.18, "focus": [600, 1080]},
+   "props": [
+    {"type": "table", "x": 540, "y": 1320, "z": 1290, "scale": 0.95},
+    {"type": "broken_phone", "x": 630, "y": 1185, "z": 1295, "scale": 0.45},
+    {"type": "new_iphone", "x": 450, "y": 1185, "z": 1295, "scale": 0.44},
+    {"type": "window", "x": 160, "y": 890, "scale": 0.85}
+   ],
+   "actors": [
+    {
+     "id": "beta",
+     "x": 330,
+     "y": 1380,
+     "scale": 0.94,
+     "expr": "neutral",
+     "gestures": [[0.2, "hold"]]
+    },
+    {
+     "id": "papa",
+     "x": 700,
+     "y": 1370,
+     "scale": 1.0,
+     "face": "left",
+     "expr": "happy",
+     "gestures": [[0.95, "explain"], [2.35, "rest"]]
+    }
+   ],
+   "lines": [
+    {"start": 0.15, "end": 0.88, "text": "Papa muskuraye,"},
+    {"who": "papa", "start": 1.08, "end": 2.38, "text": "Mera phone toh theek hai beta."}
+   ]
+  },
+  {
+   "dur": 2.4,
+   "bg": "room_birthday",
+   "transition": "push_h",
+   "camera": {"from": 1.08, "to": 1.17, "focus": [440, 1080]},
+   "props": [
+    {"type": "calendar_months", "x": 180, "y": 840, "scale": 0.92, "label": "JANMDIN?", "sub": "KAB HAI?"},
+    {"type": "table", "x": 540, "y": 1320, "scale": 0.92},
+    {"type": "flower_pot", "x": 920, "y": 1270, "scale": 0.82}
+   ],
+   "actors": [
+    {
+     "id": "beta",
+     "x": 370,
+     "y": 1380,
+     "scale": 0.95,
+     "expr": "neutral",
+     "gestures": [[0.9, "explain"], [2.25, "rest"]]
+    },
+    {
+     "id": "papa",
+     "x": 740,
+     "y": 1370,
+     "scale": 1.0,
+     "face": "left",
+     "expr": "neutral",
+     "gestures": [[0.2, "rest"]]
+    }
+   ],
+   "lines": [
+    {"start": 0.08, "end": 0.82, "text": "Bete ne poochha,"},
+    {"who": "beta", "start": 1.0, "end": 2.28, "text": "toh aapka janmdin kab hai?"}
+   ]
+  },
+  {
+   "dur": 3.3,
+   "bg": "room_birthday",
+   "transition": "fade",
+   "camera": {"from": 1.08, "to": 1.18, "focus": [600, 1080]},
+   "props": [
+    {"type": "table", "x": 540, "y": 1320, "z": 1290, "scale": 0.92},
+    {"type": "photo_frame", "x": 880, "y": 850, "scale": 0.86},
+    {"type": "broken_phone", "x": 620, "y": 1185, "z": 1295, "scale": 0.44}
+   ],
+   "actors": [
+    {
+     "id": "beta",
+     "x": 330,
+     "y": 1380,
+     "scale": 0.94,
+     "expr": "sad",
+     "gestures": [[0.3, "sad"]]
+    },
+    {
+     "id": "papa",
+     "x": 700,
+     "y": 1370,
+     "scale": 1.0,
+     "face": "left",
+     "expr": "neutral",
+     "exprs": [[2.2, "sad"]],
+     "gestures": [[2.15, "explain"], [3.15, "rest"]]
+    }
+   ],
+   "lines": [
+    {"start": 0.15, "end": 2.08, "text": "Papa kuch der chup rahe, phir bole,"},
+    {"who": "papa", "start": 2.32, "end": 3.15, "text": "Yaad nahi beta."}
+   ]
+  },
+  {
+   "dur": 3.65,
+   "bg": "room_study",
+   "transition": "push_h",
+   "camera": {"from": 1.0, "to": 1.11, "focus": [540, 1120]},
+   "props": [
+    {"type": "window", "x": 180, "y": 880, "scale": 0.88},
+    {"type": "table", "x": 640, "y": 1280, "z": 1280, "scale": 0.94},
+    {"type": "parchi_phone", "x": 660, "y": 1150, "z": 1285, "scale": 0.56},
+    {"type": "coin_jar", "x": 850, "y": 1130, "z": 1285, "scale": 0.72}
+   ],
+   "actors": [
+    {
+     "id": "beta",
+     "x": 360,
+     "y": 1380,
+     "scale": 0.95,
+     "expr": "happy",
+     "hold": "parchi",
+     "gestures": [[0.4, "hold"], [1.9, "reach"], [3.3, "rest"]]
+    }
+   ],
+   "lines": [
+    {"start": 0.12, "end": 3.52, "text": "Agle din bete ne papa ke purane phone ke peeche ek chhoti si parchi chipka di."}
+   ]
+  },
+  {
+   "dur": 4.0,
+   "bg": "closeup_wood",
+   "transition": "push",
+   "camera": {"from": 1.0, "to": 1.12, "focus": [560, 1080]},
+   "props": [
+    {"type": "table", "x": 540, "y": 1440, "z": 1100, "scale": 1.4},
+    {"type": "parchi_phone", "x": 690, "y": 1210, "z": 1395, "scale": 1.12},
+    {"type": "coin_jar", "x": 930, "y": 1250, "z": 1290, "scale": 0.82}
+   ],
+   "actors": [
+    {
+     "id": "beta",
+     "x": 270,
+     "y": 1385,
+     "scale": 0.94,
+     "expr": "happy",
+     "gestures": [[0.3, "point"], [2.4, "rest"]]
+    }
+   ],
+   "lines": [
+    {"start": 0.12, "end": 3.85, "text": "Us par likha tha, Agli Diwali nahi papa, aapka naya phone is mahine aayega."}
+   ]
+  },
+  {
+   "dur": 4.05,
+   "bg": "room_living_warm",
+   "transition": "fade",
+   "camera": {"from": 1.04, "to": 1.15, "focus": [560, 1090]},
+   "props": [
+    {"type": "window", "x": 160, "y": 890, "scale": 0.88},
+    {"type": "table", "x": 540, "y": 1320, "z": 1290, "scale": 0.9},
+    {"type": "parchi_phone", "x": 540, "y": 1185, "z": 1295, "scale": 0.48},
+    {"type": "photo_frame", "x": 880, "y": 850, "scale": 0.86}
+   ],
+   "actors": [
+    {
+     "id": "beta",
+     "x": 330,
+     "y": 1380,
+     "scale": 0.93,
+     "expr": "happy",
+     "gestures": [[1.4, "reach"]]
+    },
+    {
+     "id": "papa",
+     "x": 720,
+     "y": 1370,
+     "scale": 1.0,
+     "face": "left",
+     "expr": "shocked",
+     "exprs": [[1.3, "sad"]],
+     "tears_at": [[1.3, true]],
+     "hold": "parchi_phone",
+     "gestures": [[0.2, "hold"]]
+    }
+   ],
+   "lines": [
+    {"start": 0.15, "end": 3.88, "text": "Papa ne parchi padhi aur pehli baar bete ke saamne unki aankhein bhar aayin."}
+   ]
+  },
+  {
+   "dur": 2.65,
+   "bg": "room_living_warm",
+   "transition": "tear",
+   "camera": {"from": 1.02, "to": 1.12, "focus": [540, 1120]},
+   "props": [
+    {"type": "table", "x": 540, "y": 1320, "z": 1290, "scale": 0.9},
+    {"type": "savings_paper", "x": 540, "y": 1170, "z": 1295, "scale": 0.52},
+    {"type": "coin_jar", "x": 890, "y": 1220, "z": 1290, "scale": 0.78}
+   ],
+   "actors": [
+    {
+     "id": "papa",
+     "x": 340,
+     "y": 1370,
+     "scale": 1.0,
+     "expr": "sad",
+     "tears": true,
+     "gestures": [[0.3, "hold"]]
+    },
+    {
+     "id": "beta",
+     "x": 740,
+     "y": 1380,
+     "scale": 0.94,
+     "face": "left",
+     "expr": "happy",
+     "gestures": [[0.4, "reach"]]
+    }
+   ],
+   "lines": [
+    {"start": 0.12, "end": 2.48, "text": "Kyunki jis bete ke liye woh saalon se bachat kar rahe the,"}
+   ]
+  },
+  {
+   "dur": 3.4,
+   "bg": "sunset_home",
+   "transition": "fade",
+   "camera": {"from": 1.0, "to": 1.12, "focus": [540, 1120]},
+   "props": [
+    {"type": "house", "x": 840, "y": 1170, "scale": 0.92},
+    {"type": "tree", "x": 140, "y": 1170, "scale": 0.9},
+    {"type": "bush", "x": 530, "y": 1185, "scale": 0.85},
+    {"type": "flower_pot", "x": 960, "y": 1300, "scale": 0.85}
+   ],
+   "actors": [
+    {
+     "id": "papa",
+     "x": 390,
+     "y": 1370,
+     "scale": 1.0,
+     "expr": "laugh",
+     "tears": true,
+     "hold": "parchi_phone",
+     "gestures": [[0.4, "hold"], [1.8, "reach"]]
+    },
+    {
+     "id": "beta",
+     "x": 690,
+     "y": 1380,
+     "scale": 0.95,
+     "face": "left",
+     "expr": "laugh",
+     "hold": "new_iphone",
+     "gestures": [[0.4, "reach"], [1.8, "both_up"]]
+    }
+   ],
+   "lines": [
+    {"start": 0.15, "end": 3.05, "text": "aaj usi bete ne pehli baar unke liye kuch bachaya tha."}
+   ]
+  }
+ ],
+ "manifest": [
+  "beta",
+  "papa",
+  "dost1",
+  "dost2",
+  "house",
+  "table",
+  "broken_phone",
+  "new_iphone",
+  "iphone_box",
+  "gallery_screen",
+  "savings_paper",
+  "savings_paper_back",
+  "parchi_phone",
+  "office_bag",
+  "window",
+  "flower_pot",
+  "birthday_bunting",
+  "photo_frame"
+ ],
+ "offscreen": []
+}

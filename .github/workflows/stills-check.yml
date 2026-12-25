@@ -1,0 +1,87 @@
+name: Stills Check (20 Parallel Shards)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  stills-shard:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install ffmpeg & Python deps
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          python3 -m pip install --quiet -r requirements.txt
+      - name: Render shot stills for shard ${{ matrix.shard }}
+        run: |
+          python3 - << 'PY'
+          import json, os, sys
+          from PIL import Image, ImageDraw
+          sys.path.insert(0, "scripts")
+          import engine
+
+          scene = json.load(open("scene.json"))
+          film = engine.Film(scene, "assets/voice_1_3x.mp3")
+          shard = int("${{ matrix.shard }}")
+          # Sample frame 15 (title visible) + midpoints of all 22 shots
+          targets = [("s00_title", 15)]
+          for idx, sh in enumerate(film.shots, 1):
+              mid = sh["start"] + sh["n"] // 2
+              targets.append((f"s{idx:02d}_{sh['bg'][:10]}", mid))
+          mine = [t for i, t in enumerate(targets) if i % 20 == shard]
+          os.makedirs("stills_out", exist_ok=True)
+          for label, fr in mine:
+              im = film.frame(fr).resize((360, 640), Image.LANCZOS)
+              d = ImageDraw.Draw(im)
+              d.rectangle([0, 0, 220, 26], fill=(15, 12, 18))
+              d.text((6, 5), f"{label} f={fr}", fill=(255, 228, 120))
+              im.save(f"stills_out/{label}.jpg", quality=90)
+          print(f"Shard {shard}: rendered {len(mine)} stills")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stills-shard-${{ matrix.shard }}
+          path: stills_out/
+          retention-days: 2
+
+  compose-sheet:
+    needs: stills-shard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dl
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --quiet pillow
+      - name: Compose 23-still contact sheet
+        run: |
+          python3 - << 'PY'
+          import glob, math, os
+          from PIL import Image
+
+          files = sorted(glob.glob("dl/stills-shard-*/*.jpg"))
+          os.makedirs("qa_stills", exist_ok=True)
+          imgs = [Image.open(f) for f in files]
+          cols = 6
+          rows = math.ceil(len(imgs) / cols)
+          sheet = Image.new("RGB", (cols * 360, rows * 640), (20, 18, 24))
+          for idx, im in enumerate(imgs):
+              sheet.paste(im, ((idx % cols) * 360, (idx // cols) * 640))
+          sheet.save("qa_stills/stills_sheet.jpg", quality=90)
+          print(f"Composed stills_sheet.jpg ({len(imgs)} tiles)")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stills-contact-sheet
+          path: qa_stills/
+          retention-days: 5

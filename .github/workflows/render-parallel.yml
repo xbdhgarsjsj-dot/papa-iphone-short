@@ -1,0 +1,92 @@
+name: Parallel Video Render (20 Shards) + Gate QC
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render-shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install ffmpeg & Python dependencies
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          python3 -m pip install --quiet -r requirements.txt
+      - name: Render shard ${{ matrix.shard }} of 20
+        shell: bash -eo pipefail {0}
+        run: |
+          TOTAL=$(python3 -c 'import json; s=json.load(open("scene.json")); print(sum(int(round(sh["dur"]*30)) for sh in s["shots"]))')
+          SHARD=${{ matrix.shard }}
+          SHARDS=20
+          CHUNK=$(( (TOTAL + SHARDS - 1) / SHARDS ))
+          LO=$(( SHARD * CHUNK ))
+          HI=$(( (SHARD + 1) * CHUNK ))
+          if [ "$HI" -gt "$TOTAL" ]; then HI=$TOTAL; fi
+          mkdir -p shard_out
+          if [ "$LO" -lt "$TOTAL" ]; then
+            echo "Shard $SHARD rendering frames $LO:$HI of $TOTAL"
+            python3 scripts/engine.py scene.json shard_out --frames "${LO}:${HI}" --voice assets/voice_1_3x.mp3
+          else
+            echo "Shard $SHARD empty ($LO >= $TOTAL)"
+          fi
+          ls -lh shard_out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: render-shard-${{ matrix.shard }}
+          path: shard_out/
+          retention-days: 3
+
+  merge-and-gate:
+    needs: render-shard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install ffmpeg & Python dependencies
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          python3 -m pip install --quiet -r requirements.txt
+      - name: Download all 20 shard artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p out/qa
+          for i in $(seq 0 19); do
+            gh run download "${{ github.run_id }}" -n "render-shard-${i}" -D out || true
+          done
+          ls -lh out/
+      - name: Join shards, mix -14 LUFS audio, run gate.py & quality critic strips
+        shell: bash -eo pipefail {0}
+        run: |
+          python3 scripts/engine.py scene.json out --join --voice assets/voice_1_3x.mp3
+          python3 scripts/gate.py script.txt scene.json out | tee out/qa/gate.log
+
+          ffmpeg -v info -i out/video.mp4 -vf "freezedetect=n=0.001:d=0.5" -f null - 2>&1 | grep -E "freeze_start|freeze_end|freeze_duration" > out/qa/freezedetect.txt || echo "NO FREEZES" > out/qa/freezedetect.txt
+          ffmpeg -v info -i out/video.mp4 -af "ebur128=peak=true" -f null - 2>&1 | tail -n 16 > out/qa/ebur128.txt
+
+          # Contact sheet (1 frame per 1.5s across entire video) + 36-frame speaking strips
+          ffmpeg -v error -y -i out/video.mp4 -vf "fps=1/1.5,scale=270:480,tile=7x7" out/qa/contact_sheet.jpg
+          # Speaking moment 1: Shot 4 Beta angry line (~13.4s -> f=402)
+          ffmpeg -v error -y -ss 13.3 -t 1.2 -i out/video.mp4 -vf "scale=270:480,tile=9x4" out/qa/speaking_strip_beta.jpg
+          # Speaking moment 2: Shot 15 Papa smile line (~48.7s -> f=1461)
+          ffmpeg -v error -y -ss 48.6 -t 1.2 -i out/video.mp4 -vf "scale=270:480,tile=9x4" out/qa/speaking_strip_papa.jpg
+
+          ls -lh out/ out/qa/
+          cat out/qa/gate.log
+          cat out/qa/ebur128.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: final-papa-iphone-video
+          path: out/
+          retention-days: 7

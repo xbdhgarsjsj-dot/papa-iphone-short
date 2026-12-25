@@ -1,0 +1,5 @@
+{
+ "floors": {"min_props_per_shot": 2, "min_human_height": 0.22, "min_animal_height": 0.11, "min_actor_visible": 0.8,
+            "min_mouth_shapes": 3, "max_caption_over_face": 0, "min_camera_move": 0.05, "max_shot_sec": 5.0, "min_edge_density": 0.02},
+ "history": []
+}
