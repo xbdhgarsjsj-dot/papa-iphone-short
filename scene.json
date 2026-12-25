@@ -78,13 +78,13 @@
     {"type": "window", "x": 160, "y": 890, "scale": 0.88},
     {"type": "sofa", "x": 540, "y": 1220, "scale": 0.95},
     {"type": "table", "x": 540, "y": 1330, "z": 1290, "scale": 0.82},
-    {"type": "broken_phone", "x": 540, "y": 1190, "z": 1295, "scale": 0.42},
+    {"type": "coin_jar", "x": 540, "y": 1190, "z": 1295, "scale": 0.6},
     {"type": "flower_pot", "x": 960, "y": 1260, "scale": 0.85}
    ],
    "actors": [
     {
      "id": "beta",
-     "x": 330,
+     "x": 300,
      "y": 1380,
      "scale": 0.92,
      "expr": "happy",
@@ -92,7 +92,7 @@
     },
     {
      "id": "papa",
-     "x": 750,
+     "x": 775,
      "y": 1370,
      "scale": 1.0,
      "face": "left",
@@ -113,15 +113,15 @@
    "transition": "push_h",
    "camera": {"from": 1.05, "to": 1.16, "focus": [540, 1120]},
    "props": [
-    {"type": "calendar_months", "x": 190, "y": 840, "scale": 0.95, "label": "HAR MAHINA", "sub": "PHIR WAIT"},
+    {"type": "calendar_months", "x": 180, "y": 560, "scale": 0.95, "label": "HAR MAHINA", "sub": "PHIR WAIT"},
     {"type": "table", "x": 540, "y": 1320, "z": 1290, "scale": 0.9},
-    {"type": "broken_phone", "x": 540, "y": 1190, "z": 1295, "scale": 0.56},
-    {"type": "photo_frame", "x": 890, "y": 860, "scale": 0.85}
+    {"type": "flower_pot", "x": 950, "y": 1260, "scale": 0.85},
+    {"type": "sofa", "x": 540, "y": 1220, "scale": 0.95}
    ],
    "actors": [
     {
      "id": "papa",
-     "x": 360,
+     "x": 330,
      "y": 1375,
      "scale": 1.0,
      "expr": "sad",
@@ -130,7 +130,7 @@
     },
     {
      "id": "beta",
-     "x": 750,
+     "x": 770,
      "y": 1385,
      "scale": 0.92,
      "face": "left",
@@ -148,24 +148,24 @@
    "transition": "push",
    "camera": {"from": 1.0, "to": 1.1, "focus": [540, 1120]},
    "props": [
-    {"type": "tree", "x": 120, "y": 1160, "scale": 0.85},
-    {"type": "house", "x": 650, "y": 1140, "scale": 0.72},
-    {"type": "lamp_post", "x": 960, "y": 1180, "scale": 0.9},
-    {"type": "bush", "x": 560, "y": 1170, "scale": 0.85}
+    {"type": "tree", "x": 910, "y": 1160, "scale": 0.85},
+    {"type": "house", "x": 140, "y": 1140, "scale": 0.68},
+    {"type": "lamp_post", "x": 980, "y": 1180, "scale": 0.88},
+    {"type": "bush", "x": 580, "y": 1170, "scale": 0.85}
    ],
    "actors": [
     {
      "id": "dost1",
-     "x": 240,
+     "x": 200,
      "y": 1370,
      "scale": 0.88,
      "expr": "laugh",
      "hold": "new_iphone",
-     "gestures": [[0.3, "point"], [3.6, "rest"]]
+     "gestures": [[0.3, "hold"], [3.6, "rest"]]
     },
     {
      "id": "dost2",
-     "x": 470,
+     "x": 455,
      "y": 1375,
      "scale": 0.9,
      "expr": "smug",
@@ -174,7 +174,7 @@
     },
     {
      "id": "beta",
-     "x": 800,
+     "x": 815,
      "y": 1385,
      "scale": 0.92,
      "face": "left",
@@ -195,14 +195,14 @@
    "camera": {"from": 1.07, "to": 1.18, "focus": [520, 1100]},
    "props": [
     {"type": "window", "x": 160, "y": 890, "scale": 0.88},
-    {"type": "table", "x": 540, "y": 1320, "scale": 0.85},
-    {"type": "photo_frame", "x": 880, "y": 850, "scale": 0.85},
+    {"type": "table", "x": 540, "y": 1320, "z": 1290, "scale": 0.85},
+    {"type": "photo_frame", "x": 185, "y": 540, "scale": 0.8},
     {"type": "flower_pot", "x": 950, "y": 1270, "scale": 0.82}
    ],
    "actors": [
     {
      "id": "beta",
-     "x": 340,
+     "x": 300,
      "y": 1380,
      "scale": 0.94,
      "expr": "angry",
@@ -210,7 +210,7 @@
     },
     {
      "id": "papa",
-     "x": 740,
+     "x": 775,
      "y": 1370,
      "scale": 1.0,
      "face": "left",
@@ -231,15 +231,15 @@
    "transition": "tear",
    "camera": {"from": 1.0, "to": 1.09, "focus": [550, 1120]},
    "props": [
-    {"type": "house", "x": 220, "y": 1170, "scale": 0.95},
-    {"type": "tree", "x": 890, "y": 1160, "scale": 0.9},
+    {"type": "house", "x": 185, "y": 1170, "scale": 0.98},
+    {"type": "tree", "x": 910, "y": 1160, "scale": 0.9},
     {"type": "bush", "x": 620, "y": 1190, "scale": 0.85},
-    {"type": "flower_pot", "x": 110, "y": 1290, "scale": 0.85}
+    {"type": "flower_pot", "x": 95, "y": 1290, "scale": 0.85}
    ],
    "actors": [
     {
      "id": "beta",
-     "x": 240,
+     "x": 325,
      "y": 1375,
      "scale": 0.9,
      "expr": "angry",
@@ -248,8 +248,8 @@
     },
     {
      "id": "papa",
-     "x": 460,
-     "walk_to": 820,
+     "x": 510,
+     "walk_to": 830,
      "walk_time": [0.7, 3.2],
      "y": 1375,
      "scale": 0.98,
@@ -298,14 +298,14 @@
    "transition": "flash",
    "camera": {"from": 1.0, "to": 1.1, "focus": [540, 1080]},
    "props": [
-    {"type": "table", "x": 540, "y": 1440, "z": 1100, "scale": 1.4},
-    {"type": "gallery_screen", "x": 690, "y": 1220, "z": 1395, "scale": 0.98},
-    {"type": "study_lamp", "x": 920, "y": 780, "z": 1150, "scale": 0.78}
+    {"type": "table", "x": 690, "y": 1410, "z": 1200, "scale": 1.65},
+    {"type": "gallery_screen", "x": 670, "y": 1235, "z": 1395, "scale": 0.98},
+    {"type": "study_lamp", "x": 940, "y": 1235, "z": 1390, "scale": 0.78}
    ],
    "actors": [
     {
      "id": "beta",
-     "x": 270,
+     "x": 245,
      "y": 1385,
      "scale": 0.94,
      "expr": "shocked",
@@ -322,14 +322,14 @@
    "transition": "push",
    "camera": {"from": 1.02, "to": 1.13, "focus": [540, 1080]},
    "props": [
-    {"type": "table", "x": 540, "y": 1440, "z": 1100, "scale": 1.4},
-    {"type": "savings_paper", "x": 690, "y": 1190, "z": 1395, "scale": 1.0},
-    {"type": "broken_phone", "x": 920, "y": 1270, "z": 1290, "scale": 0.45}
+    {"type": "table", "x": 690, "y": 1410, "z": 1200, "scale": 1.65},
+    {"type": "savings_paper", "x": 670, "y": 1210, "z": 1395, "scale": 1.0},
+    {"type": "broken_phone", "x": 935, "y": 1240, "z": 1390, "scale": 0.45}
    ],
    "actors": [
     {
      "id": "beta",
-     "x": 270,
+     "x": 245,
      "y": 1385,
      "scale": 0.94,
      "expr": "shocked",
@@ -347,14 +347,14 @@
    "transition": "push_h",
    "camera": {"from": 1.05, "to": 1.17, "focus": [560, 1100]},
    "props": [
-    {"type": "table", "x": 540, "y": 1440, "z": 1100, "scale": 1.4},
-    {"type": "savings_paper", "x": 670, "y": 1180, "z": 1395, "scale": 1.02},
-    {"type": "coin_jar", "x": 920, "y": 1220, "z": 1290, "scale": 0.85}
+    {"type": "table", "x": 690, "y": 1410, "z": 1200, "scale": 1.65},
+    {"type": "savings_paper", "x": 660, "y": 1205, "z": 1395, "scale": 1.02},
+    {"type": "coin_jar", "x": 935, "y": 1235, "z": 1390, "scale": 0.85}
    ],
    "actors": [
     {
      "id": "beta",
-     "x": 270,
+     "x": 245,
      "y": 1385,
      "scale": 0.94,
      "expr": "sad",
@@ -372,14 +372,14 @@
    "transition": "tear",
    "camera": {"from": 1.0, "to": 1.13, "focus": [550, 1080]},
    "props": [
-    {"type": "table", "x": 540, "y": 1440, "z": 1100, "scale": 1.4},
-    {"type": "savings_paper_back", "x": 690, "y": 1170, "z": 1395, "scale": 1.02},
-    {"type": "broken_phone", "x": 920, "y": 1260, "z": 1290, "scale": 0.45}
+    {"type": "table", "x": 690, "y": 1410, "z": 1200, "scale": 1.65},
+    {"type": "savings_paper_back", "x": 670, "y": 1195, "z": 1395, "scale": 1.02},
+    {"type": "broken_phone", "x": 935, "y": 1240, "z": 1390, "scale": 0.45}
    ],
    "actors": [
     {
      "id": "beta",
-     "x": 270,
+     "x": 245,
      "y": 1385,
      "scale": 0.94,
      "expr": "sad",
@@ -436,7 +436,7 @@
    "effect": "confetti",
    "camera": {"from": 1.0, "to": 1.1, "focus": [540, 1140]},
    "props": [
-    {"type": "birthday_bunting", "x": 540, "y": 430, "scale": 1.05},
+    {"type": "birthday_bunting", "x": 540, "y": 260, "scale": 1.15},
     {"type": "table", "x": 540, "y": 1320, "z": 1290, "scale": 0.95},
     {"type": "iphone_box", "x": 540, "y": 1180, "z": 1295, "scale": 0.65},
     {"type": "flower_pot", "x": 960, "y": 1270, "scale": 0.85}
@@ -444,8 +444,8 @@
    "actors": [
     {
      "id": "beta",
-     "x": 270,
-     "walk_to": 340,
+     "x": 260,
+     "walk_to": 310,
      "walk_time": [0.0, 1.5],
      "y": 1380,
      "scale": 0.92,
@@ -455,7 +455,7 @@
     },
     {
      "id": "papa",
-     "x": 790,
+     "x": 795,
      "y": 1370,
      "scale": 1.0,
      "face": "left",
@@ -473,7 +473,7 @@
    "transition": "push",
    "camera": {"from": 1.04, "to": 1.14, "focus": [540, 1120]},
    "props": [
-    {"type": "birthday_bunting", "x": 540, "y": 430, "scale": 1.05},
+    {"type": "birthday_bunting", "x": 540, "y": 260, "scale": 1.15},
     {"type": "table", "x": 540, "y": 1320, "z": 1290, "scale": 0.95},
     {"type": "iphone_box", "x": 450, "y": 1185, "z": 1295, "scale": 0.62},
     {"type": "broken_phone", "x": 680, "y": 1185, "z": 1295, "scale": 0.44}
@@ -481,7 +481,7 @@
    "actors": [
     {
      "id": "beta",
-     "x": 340,
+     "x": 310,
      "y": 1380,
      "scale": 0.94,
      "expr": "happy",
@@ -491,7 +491,7 @@
     },
     {
      "id": "papa",
-     "x": 780,
+     "x": 785,
      "y": 1370,
      "scale": 1.0,
      "face": "left",
@@ -509,7 +509,7 @@
    "transition": "push_h",
    "camera": {"from": 1.05, "to": 1.15, "focus": [540, 1120]},
    "props": [
-    {"type": "birthday_bunting", "x": 540, "y": 430, "scale": 1.05},
+    {"type": "birthday_bunting", "x": 540, "y": 260, "scale": 1.15},
     {"type": "table", "x": 540, "y": 1320, "z": 1290, "scale": 0.95},
     {"type": "iphone_box", "x": 480, "y": 1185, "z": 1295, "scale": 0.58},
     {"type": "flower_pot", "x": 950, "y": 1270, "scale": 0.85}
@@ -517,7 +517,7 @@
    "actors": [
     {
      "id": "beta",
-     "x": 350,
+     "x": 310,
      "y": 1380,
      "scale": 0.94,
      "expr": "happy",
@@ -526,7 +526,7 @@
     },
     {
      "id": "papa",
-     "x": 740,
+     "x": 775,
      "y": 1370,
      "scale": 1.0,
      "face": "left",
@@ -544,7 +544,7 @@
    "dur": 2.5,
    "bg": "room_birthday",
    "transition": "push",
-   "camera": {"from": 1.08, "to": 1.18, "focus": [600, 1080]},
+   "camera": {"from": 1.06, "to": 1.15, "focus": [540, 1080]},
    "props": [
     {"type": "table", "x": 540, "y": 1320, "z": 1290, "scale": 0.95},
     {"type": "broken_phone", "x": 630, "y": 1185, "z": 1295, "scale": 0.45},
@@ -554,7 +554,7 @@
    "actors": [
     {
      "id": "beta",
-     "x": 330,
+     "x": 295,
      "y": 1380,
      "scale": 0.94,
      "expr": "neutral",
@@ -562,7 +562,7 @@
     },
     {
      "id": "papa",
-     "x": 700,
+     "x": 770,
      "y": 1370,
      "scale": 1.0,
      "face": "left",
@@ -579,16 +579,16 @@
    "dur": 2.4,
    "bg": "room_birthday",
    "transition": "push_h",
-   "camera": {"from": 1.08, "to": 1.17, "focus": [440, 1080]},
+   "camera": {"from": 1.06, "to": 1.15, "focus": [520, 1080]},
    "props": [
-    {"type": "calendar_months", "x": 180, "y": 840, "scale": 0.92, "label": "JANMDIN?", "sub": "KAB HAI?"},
-    {"type": "table", "x": 540, "y": 1320, "scale": 0.92},
+    {"type": "calendar_months", "x": 180, "y": 560, "scale": 0.92, "label": "JANMDIN?", "sub": "KAB HAI?"},
+    {"type": "table", "x": 540, "y": 1320, "z": 1290, "scale": 0.92},
     {"type": "flower_pot", "x": 920, "y": 1270, "scale": 0.82}
    ],
    "actors": [
     {
      "id": "beta",
-     "x": 370,
+     "x": 310,
      "y": 1380,
      "scale": 0.95,
      "expr": "neutral",
@@ -596,7 +596,7 @@
     },
     {
      "id": "papa",
-     "x": 740,
+     "x": 775,
      "y": 1370,
      "scale": 1.0,
      "face": "left",
@@ -613,16 +613,16 @@
    "dur": 3.3,
    "bg": "room_birthday",
    "transition": "fade",
-   "camera": {"from": 1.08, "to": 1.18, "focus": [600, 1080]},
+   "camera": {"from": 1.06, "to": 1.15, "focus": [540, 1080]},
    "props": [
     {"type": "table", "x": 540, "y": 1320, "z": 1290, "scale": 0.92},
-    {"type": "photo_frame", "x": 880, "y": 850, "scale": 0.86},
+    {"type": "photo_frame", "x": 195, "y": 560, "scale": 0.86},
     {"type": "broken_phone", "x": 620, "y": 1185, "z": 1295, "scale": 0.44}
    ],
    "actors": [
     {
      "id": "beta",
-     "x": 330,
+     "x": 300,
      "y": 1380,
      "scale": 0.94,
      "expr": "sad",
@@ -630,7 +630,7 @@
     },
     {
      "id": "papa",
-     "x": 700,
+     "x": 770,
      "y": 1370,
      "scale": 1.0,
      "face": "left",
@@ -676,14 +676,14 @@
    "transition": "push",
    "camera": {"from": 1.0, "to": 1.12, "focus": [560, 1080]},
    "props": [
-    {"type": "table", "x": 540, "y": 1440, "z": 1100, "scale": 1.4},
-    {"type": "parchi_phone", "x": 690, "y": 1210, "z": 1395, "scale": 1.12},
-    {"type": "coin_jar", "x": 930, "y": 1250, "z": 1290, "scale": 0.82}
+    {"type": "table", "x": 690, "y": 1410, "z": 1200, "scale": 1.65},
+    {"type": "parchi_phone", "x": 670, "y": 1225, "z": 1395, "scale": 1.12},
+    {"type": "coin_jar", "x": 935, "y": 1235, "z": 1390, "scale": 0.82}
    ],
    "actors": [
     {
      "id": "beta",
-     "x": 270,
+     "x": 245,
      "y": 1385,
      "scale": 0.94,
      "expr": "happy",
@@ -702,13 +702,13 @@
    "props": [
     {"type": "window", "x": 160, "y": 890, "scale": 0.88},
     {"type": "table", "x": 540, "y": 1320, "z": 1290, "scale": 0.9},
-    {"type": "parchi_phone", "x": 540, "y": 1185, "z": 1295, "scale": 0.48},
-    {"type": "photo_frame", "x": 880, "y": 850, "scale": 0.86}
+    {"type": "coin_jar", "x": 540, "y": 1185, "z": 1295, "scale": 0.65},
+    {"type": "flower_pot", "x": 950, "y": 1265, "scale": 0.86}
    ],
    "actors": [
     {
      "id": "beta",
-     "x": 330,
+     "x": 305,
      "y": 1380,
      "scale": 0.93,
      "expr": "happy",
@@ -716,7 +716,7 @@
     },
     {
      "id": "papa",
-     "x": 720,
+     "x": 755,
      "y": 1370,
      "scale": 1.0,
      "face": "left",
@@ -779,7 +779,7 @@
    "actors": [
     {
      "id": "papa",
-     "x": 390,
+     "x": 350,
      "y": 1370,
      "scale": 1.0,
      "expr": "laugh",
@@ -789,7 +789,7 @@
     },
     {
      "id": "beta",
-     "x": 690,
+     "x": 730,
      "y": 1380,
      "scale": 0.95,
      "face": "left",

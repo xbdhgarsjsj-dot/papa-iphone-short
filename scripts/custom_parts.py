@@ -69,11 +69,11 @@ def _draw_held_item(p, wrist, ang, item, o):
         p.stroke([(hx - 10, hy - 6), (hx + 10, hy - 6)], (90, 62, 20), 2.5)
         p.stroke([(hx - 10, hy + 4), (hx + 8, hy + 4)], (90, 62, 20), 2.5)
     elif item == 'office_bag':
-        bx, by = hx, hy + 38
-        p.poly(rect(bx - 42, by - 28, bx + 42, by + 32), '#7A4B2E', ow=3.5)
-        p.poly([(bx - 42, by - 28), (bx + 42, by - 28), (bx + 34, by - 2), (bx - 34, by - 2)], '#9C623E', ow=3)
-        p.poly(rect(bx - 7, by - 8, bx + 7, by + 6), '#E6B84C', ow=2)
-        p.stroke([(bx - 18, by - 28), (bx - 14, by - 44), (bx + 14, by - 44), (bx + 18, by - 28)], '#5A341F', 5)
+        bx, by = hx, hy + 20
+        p.poly(rect(bx - 34, by - 22, bx + 34, by + 24), '#7A4B2E', ow=3.5)
+        p.poly([(bx - 34, by - 22), (bx + 34, by - 22), (bx + 28, by - 1), (bx - 28, by - 1)], '#9C623E', ow=3)
+        p.poly(rect(bx - 6, by - 6, bx + 6, by + 5), '#E6B84C', ow=2)
+        p.stroke([(bx - 14, by - 22), (bx - 11, by - 35), (bx + 11, by - 35), (bx + 14, by - 22)], '#5A341F', 4.5)
     elif item == 'parchi':
         p.poly(rect(hx - 22, hy - 18, hx + 22, hy + 18), '#F5D22A', ow=3)
         p.stroke([(hx - 14, hy - 6), (hx + 14, hy - 6)], (80, 50, 20), 3)

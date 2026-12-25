@@ -67,17 +67,20 @@ def background(mood):
     p = Pen(W, H, edge=CREAM, ow=4)
 
     if mood == 'closeup_wood':
-        # Rich dark-walnut wooden desk macro surface with soft spotlight
-        for y in range(0, H, 140):
-            shade = (96 + (y // 140 % 2) * 10, 62 + (y // 140 % 2) * 6, 44)
-            p.poly([(-20, y), (W + 20, y), (W + 20, y + 136), (-20, y + 136)], shade, edge=False)
-            p.stroke([(-20, y + 136), (W + 20, y + 136)], (62, 38, 28), 5)
-            for gx in range(40, W, 220):
-                p.stroke([(gx, y + 36), (gx + 140, y + 48)], (78, 48, 34), 3)
+        # Rich macro desk scene: warm dark walnut back wall + horizontal desk surface below y=1150
+        for y in range(0, 1150, 145):
+            shade = (88 + (y // 145 % 2) * 8, 56 + (y // 145 % 2) * 5, 40)
+            p.poly([(-20, y), (W + 20, y), (W + 20, y + 141), (-20, y + 141)], shade, edge=False)
+            p.stroke([(-20, y + 141), (W + 20, y + 141)], (60, 38, 28), 4)
+        # Warm oak tabletop surface
+        p.poly([(-20, 1148), (W + 20, 1148), (W + 20, H + 20), (-20, H + 20)], (144, 94, 58), edge=False)
+        p.poly([(-20, 1134), (W + 20, 1134), (W + 20, 1164), (-20, 1164)], (172, 118, 76))
+        for y in (1260, 1410, 1580, 1760):
+            p.stroke([(-20, y), (W + 20, y)], (118, 74, 44), 4)
         layer = p.finish(1.0, shadow=False)
         im.alpha_composite(layer)
         spot = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-        ImageDraw.Draw(spot).ellipse([120, 420, 960, 1540], fill=(255, 228, 178, 52))
+        ImageDraw.Draw(spot).ellipse([160, 380, 960, 1420], fill=(255, 228, 178, 54))
         im.alpha_composite(spot.filter(ImageFilter.GaussianBlur(70)))
         return texture(im, .85)
 
@@ -94,25 +97,20 @@ def background(mood):
         for x in range(-100, W + 100, 140):
             p.stroke([(x + 70, 1046), (x - 45, H)], tuple(int(c * .82) for c in ground), 4)
         p.poly([(-20, 996), (W + 20, 996), (W + 20, 1044), (-20, 1044)], (146, 98, 68))
-        # Wall clock
-        p.oval(560, 410, 64, 64, (246, 242, 232), ow=9)
-        p.stroke([(560, 410), (560, 370)], rigs.INK, 7)
-        p.stroke([(560, 410), (590, 424)], rigs.INK, 7)
+        # Wall clock (positioned cleanly below bunting zone)
+        p.oval(535, 445, 62, 62, (246, 242, 232), ow=9)
+        p.stroke([(535, 445), (535, 405)], rigs.INK, 7)
+        p.stroke([(535, 445), (564, 460)], rigs.INK, 7)
         # Framed wall art
-        for x, y, w, col in ((420, 560, 118, (120, 170, 214)), (586, 540, 94, (238, 190, 92)), (712, 602, 98, (142, 188, 128))):
+        for x, y, w, col in ((410, 585, 114, (120, 170, 214)), (576, 565, 92, (238, 190, 92)), (702, 620, 96, (142, 188, 128))):
             p.poly([(x, y), (x + w, y), (x + w, y + w * 1.18), (x, y + w * 1.18)], (136, 90, 60))
             p.poly([(x + 14, y + 14), (x + w - 14, y + 14), (x + w - 14, y + w * 1.18 - 14), (x + 14, y + w * 1.18 - 14)], col, ow=3)
             p.oval(x + w / 2, y + w * .48, w * .17, w * .17, (250, 214, 180), ow=3)
         # Bookshelf
-        p.poly([(735, 382), (1055, 382), (1055, 410), (735, 410)], (146, 100, 70))
+        p.poly([(735, 412), (1055, 412), (1055, 440), (735, 440)], (146, 100, 70))
         for i, col in enumerate(((217, 83, 79), (62, 120, 180), (242, 193, 78), (110, 164, 90), (190, 110, 170), (232, 130, 60))):
             x = 758 + i * 44
-            p.poly([(x, 290 + i % 3 * 18), (x + 34, 290 + i % 3 * 18), (x + 34, 380), (x, 380)], col, ow=3)
-        # Wall calendar
-        p.poly([(72, 330), (250, 330), (250, 540), (72, 540)], (248, 246, 240))
-        p.poly([(72, 330), (250, 330), (250, 378), (72, 378)], (212, 66, 56))
-        for i in range(20):
-            p.oval(98 + (i % 5) * 32, 408 + (i // 5) * 34, 7, 7, (120, 110, 130), edge=False)
+            p.poly([(x, 320 + i % 3 * 18), (x + 34, 320 + i % 3 * 18), (x + 34, 410), (x, 410)], col, ow=3)
         # Woven patterned rug on floor
         rug_col = (196, 86, 88) if not dark_room else (142, 74, 106)
         p.oval(540, 1368, 440, 96, rug_col)
@@ -298,26 +296,26 @@ def title(im, f, text, subtitle=None, badge=None):
     paste(im, box, W / 2 - box.width / 2, H * .125 - box.height / 2)
 
     if subtitle:
-        sub_sz = 46
-        sub_box = torn_box(int(font(sub_sz).getlength(subtitle)) + 56, 76, (250, 245, 236), 73)
+        sub_sz = 44
+        sub_box = torn_box(int(font(sub_sz).getlength(subtitle)) + 54, 74, (250, 245, 236), 73)
         ImageDraw.Draw(sub_box).text((sub_box.width / 2, sub_box.height / 2), subtitle, font=font(sub_sz),
                                      anchor='mm', fill=(32, 24, 24))
         sub_box = sub_box.resize((int(sub_box.width * s), int(sub_box.height * s)), Image.LANCZOS)
         if alpha_scale < 1.0:
             sub_box.putalpha(sub_box.getchannel('A').point(lambda v: int(v * alpha_scale)))
-        paste(im, sub_box, W / 2 - sub_box.width / 2, H * .198 - sub_box.height / 2)
+        paste(im, sub_box, W / 2 - sub_box.width / 2, H * .212 - sub_box.height / 2)
 
     if badge:
-        b = Image.new('RGBA', (168, 168))
+        b = Image.new('RGBA', (148, 148))
         bd = ImageDraw.Draw(b)
-        bd.ellipse([10, 14, 158, 162], fill=(20, 8, 8, 110))
-        bd.ellipse([6, 6, 150, 150], fill=(230, 52, 42, 255), outline=(245, 238, 230, 255), width=6)
-        bd.text((78, 78), badge, font=font(36), anchor='mm', fill=(255, 246, 224))
+        bd.ellipse([8, 12, 140, 144], fill=(20, 8, 8, 110))
+        bd.ellipse([4, 4, 132, 132], fill=(230, 52, 42, 255), outline=(245, 238, 230, 255), width=6)
+        bd.text((68, 68), badge, font=font(32), anchor='mm', fill=(255, 246, 224))
         b = texture(b, .8).rotate(-8, Image.BICUBIC, expand=True)
         b = b.resize((int(b.width * s), int(b.height * s)), Image.LANCZOS)
         if alpha_scale < 1.0:
             b.putalpha(b.getchannel('A').point(lambda v: int(v * alpha_scale)))
-        paste(im, b, W * .82 - b.width / 2, H * .078 - b.height / 2)
+        paste(im, b, W * .88 - b.width / 2, H * .065 - b.height / 2)
 
 
 # --------------------------------------------------------------- transitions
