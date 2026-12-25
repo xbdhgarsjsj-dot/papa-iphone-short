@@ -6,6 +6,7 @@ on:
 jobs:
   stills-shard:
     runs-on: ubuntu-latest
+    timeout-minutes: 6
     strategy:
       fail-fast: false
       max-parallel: 20
@@ -16,10 +17,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install ffmpeg & Python deps
+      - name: Install ffmpeg (if missing) & Python deps
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          python3 -m pip install --quiet -r requirements.txt
+          which ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          python3 -m pip install --quiet pillow numpy scipy
       - name: Render shot stills for shard ${{ matrix.shard }}
         run: |
           python3 - << 'PY'

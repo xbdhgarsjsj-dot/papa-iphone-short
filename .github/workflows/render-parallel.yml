@@ -17,10 +17,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install ffmpeg & Python dependencies
+      - name: Install ffmpeg (if missing) & Python render deps
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          python3 -m pip install --quiet -r requirements.txt
+          which ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          python3 -m pip install --quiet pillow numpy scipy
       - name: Render shard ${{ matrix.shard }} of 20
         shell: bash -eo pipefail {0}
         run: |
@@ -53,9 +53,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install ffmpeg & Python dependencies
+      - name: Install ffmpeg (if missing) & Python QA deps
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          which ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
           python3 -m pip install --quiet -r requirements.txt
       - name: Download all 20 shard artifacts
         env:
