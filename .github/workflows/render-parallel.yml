@@ -19,10 +19,12 @@ jobs:
         timeout-minutes: 2
         with:
           python-version: '3.12'
+          cache: 'pip'
       - name: Install ffmpeg (if missing) & Python render deps
+        timeout-minutes: 3
         run: |
           which ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
-          python3 -m pip install --quiet pillow numpy scipy
+          python3 -m pip install --timeout 30 --retries 3 --quiet pillow numpy scipy
       - name: Render shard ${{ matrix.shard }} of 20
         shell: bash -eo pipefail {0}
         run: |
@@ -88,6 +90,7 @@ jobs:
           cat out/qa/gate.log
           cat out/qa/ebur128.txt
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: final-papa-iphone-video
           path: out/

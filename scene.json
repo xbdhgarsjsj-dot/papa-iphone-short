@@ -300,7 +300,8 @@
    "props": [
     {"type": "table", "x": 690, "y": 1410, "z": 1200, "scale": 1.65},
     {"type": "gallery_screen", "x": 670, "y": 1235, "z": 1395, "scale": 0.98},
-    {"type": "study_lamp", "x": 940, "y": 1235, "z": 1390, "scale": 0.78}
+    {"type": "study_lamp", "x": 940, "y": 1235, "z": 1390, "scale": 0.78},
+    {"type": "flower_pot", "x": 125, "y": 1280, "z": 1280, "scale": 0.8}
    ],
    "actors": [
     {
@@ -324,7 +325,9 @@
    "props": [
     {"type": "table", "x": 690, "y": 1410, "z": 1200, "scale": 1.65},
     {"type": "savings_paper", "x": 670, "y": 1210, "z": 1395, "scale": 1.0},
-    {"type": "broken_phone", "x": 935, "y": 1240, "z": 1390, "scale": 0.45}
+    {"type": "broken_phone", "x": 935, "y": 1240, "z": 1390, "scale": 0.45},
+    {"type": "study_lamp", "x": 950, "y": 1180, "z": 1280, "scale": 0.72},
+    {"type": "flower_pot", "x": 125, "y": 1280, "z": 1280, "scale": 0.8}
    ],
    "actors": [
     {
@@ -349,7 +352,8 @@
    "props": [
     {"type": "table", "x": 690, "y": 1410, "z": 1200, "scale": 1.65},
     {"type": "savings_paper", "x": 660, "y": 1205, "z": 1395, "scale": 1.02},
-    {"type": "coin_jar", "x": 935, "y": 1235, "z": 1390, "scale": 0.85}
+    {"type": "coin_jar", "x": 935, "y": 1235, "z": 1390, "scale": 0.85},
+    {"type": "flower_pot", "x": 125, "y": 1280, "z": 1280, "scale": 0.8}
    ],
    "actors": [
     {
@@ -374,7 +378,9 @@
    "props": [
     {"type": "table", "x": 690, "y": 1410, "z": 1200, "scale": 1.65},
     {"type": "savings_paper_back", "x": 670, "y": 1195, "z": 1395, "scale": 1.02},
-    {"type": "broken_phone", "x": 935, "y": 1240, "z": 1390, "scale": 0.45}
+    {"type": "broken_phone", "x": 935, "y": 1240, "z": 1390, "scale": 0.45},
+    {"type": "study_lamp", "x": 950, "y": 1180, "z": 1280, "scale": 0.72},
+    {"type": "flower_pot", "x": 125, "y": 1280, "z": 1280, "scale": 0.8}
    ],
    "actors": [
     {
@@ -678,7 +684,8 @@
    "props": [
     {"type": "table", "x": 690, "y": 1410, "z": 1200, "scale": 1.65},
     {"type": "parchi_phone", "x": 670, "y": 1225, "z": 1395, "scale": 1.12},
-    {"type": "coin_jar", "x": 935, "y": 1235, "z": 1390, "scale": 0.82}
+    {"type": "coin_jar", "x": 935, "y": 1235, "z": 1390, "scale": 0.82},
+    {"type": "flower_pot", "x": 125, "y": 1280, "z": 1280, "scale": 0.8}
    ],
    "actors": [
     {

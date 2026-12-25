@@ -67,20 +67,43 @@ def background(mood):
     p = Pen(W, H, edge=CREAM, ow=4)
 
     if mood == 'closeup_wood':
-        # Rich macro desk scene: warm dark walnut back wall + horizontal desk surface below y=1150
-        for y in range(0, 1150, 145):
-            shade = (88 + (y // 145 % 2) * 8, 56 + (y // 145 % 2) * 5, 40)
-            p.poly([(-20, y), (W + 20, y), (W + 20, y + 141), (-20, y + 141)], shade, edge=False)
-            p.stroke([(-20, y + 141), (W + 20, y + 141)], (60, 38, 28), 4)
-        # Warm oak tabletop surface
-        p.poly([(-20, 1148), (W + 20, 1148), (W + 20, H + 20), (-20, H + 20)], (144, 94, 58), edge=False)
-        p.poly([(-20, 1134), (W + 20, 1134), (W + 20, 1164), (-20, 1164)], (172, 118, 76))
-        for y in (1260, 1410, 1580, 1760):
+        # Rich macro study-desk corner: textured upper wall + hanging shelf & corkboard + walnut planks + oak desk surface
+        p.poly([(-20, -20), (W + 20, -20), (W + 20, 720), (-20, 720)], (146, 114, 96), edge=False)
+        for x in range(36, W, 80):
+            for y in range(44, 680, 84):
+                p.oval(x + (y // 84 % 2) * 40, y, 6, 6, (124, 94, 78), edge=False)
+        # Hanging shelf with colorful paper-cutout books & pencil cup
+        p.poly([(60, 415), (560, 415), (560, 444), (60, 444)], (124, 80, 52))
+        for i, col in enumerate(((214, 78, 68), (58, 116, 174), (238, 186, 72), (102, 158, 86), (186, 104, 162), (228, 128, 56))):
+            bx = 84 + i * 48
+            p.poly([(bx, 310 + (i % 3) * 16), (bx + 36, 310 + (i % 3) * 16), (bx + 36, 413), (bx, 413)], col, ow=3)
+            p.stroke([(bx + 6, 336 + (i % 3) * 16), (bx + 30, 336 + (i % 3) * 16)], CREAM, 3)
+        # Cork pinboard on upper-right wall with pinned notes
+        p.poly([(620, 150), (1020, 150), (1020, 470), (620, 470)], (134, 88, 58))
+        p.poly([(642, 172), (998, 172), (998, 448), (642, 448)], (196, 150, 102), ow=3)
+        for nx, ny, ncol in ((672, 200, (250, 244, 214)), (820, 192, (248, 224, 124)), (688, 318, (214, 236, 248)), (840, 326, (248, 224, 230))):
+            p.poly([(nx, ny), (nx + 108, ny), (nx + 108, ny + 96), (nx, ny + 96)], ncol, ow=3)
+            p.oval(nx + 54, ny + 12, 8, 8, (212, 62, 54), ow=2)
+            p.stroke([(nx + 18, ny + 42), (nx + 88, ny + 42)], (100, 90, 96), 3)
+            p.stroke([(nx + 18, ny + 64), (nx + 72, ny + 64)], (100, 90, 96), 3)
+        # Warm walnut wainscoted middle band
+        for y in range(720, 1148, 106):
+            shade = (96 + (y // 106 % 2) * 10, 62 + (y // 106 % 2) * 6, 44)
+            p.poly([(-20, y), (W + 20, y), (W + 20, y + 102), (-20, y + 102)], shade, edge=False)
+            p.stroke([(-20, y + 102), (W + 20, y + 102)], (60, 38, 28), 4)
+        p.poly([(-20, 704), (W + 20, 704), (W + 20, 736), (-20, 736)], (134, 88, 58))
+        # Warm oak tabletop surface with wood grain & soft desk blotter mat
+        p.poly([(-20, 1148), (W + 20, 1148), (W + 20, H + 20), (-20, H + 20)], (148, 96, 60), edge=False)
+        p.poly([(-20, 1134), (W + 20, 1134), (W + 20, 1164), (-20, 1164)], (176, 122, 80))
+        p.poly([(380, 1178), (1020, 1178), (1040, 1365), (360, 1365)], (78, 96, 112), ow=3)
+        for y in (1240, 1390, 1520, 1660, 1800):
             p.stroke([(-20, y), (W + 20, y)], (118, 74, 44), 4)
+        for gx in range(40, W, 190):
+            p.stroke([(gx, 1430), (gx + 120, 1446)], (124, 78, 48), 3)
         layer = p.finish(1.0, shadow=False)
         im.alpha_composite(layer)
         spot = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-        ImageDraw.Draw(spot).ellipse([160, 380, 960, 1420], fill=(255, 228, 178, 54))
+        ImageDraw.Draw(spot).ellipse([160, 380, 960, 1420], fill=(255, 228, 178, 48))
         im.alpha_composite(spot.filter(ImageFilter.GaussianBlur(70)))
         return texture(im, .85)
 
@@ -692,20 +715,35 @@ def join(film, args):
         sys.exit(f'missing frames {seen}:{film.n}')
     listing = os.path.join(args.out, 'parts.txt')
     open(listing, 'w').write(''.join(f"file '{os.path.abspath(p[:-5])}.mp4'\n" for p in parts))
-    bed, mp4 = os.path.join(args.out, 'bed.wav'), os.path.join(args.out, 'video.mp4')
+    bed, raw_mix, mp4 = os.path.join(args.out, 'bed.wav'), os.path.join(args.out, 'mix_raw.wav'), os.path.join(args.out, 'video.mp4')
     make_audio(film, bed)
-    cmd = ['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', listing, '-i', bed]
     if args.voice:
-        cmd += ['-i', args.voice, '-filter_complex', '[1:a]volume=0.22[b];[b][2:a]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5[a]']
+        subprocess.run([
+            'ffmpeg', '-v', 'error', '-y', '-i', bed, '-i', args.voice,
+            '-filter_complex', '[0:a]volume=0.22[b];[1:a]acompressor=threshold=-22dB:ratio=2.5:attack=10:release=120[v];[b][v]amix=inputs=2:duration=first:normalize=0',
+            '-ar', '44100', '-ac', '2', raw_mix
+        ], check=True)
     else:
-        cmd += ['-filter_complex', '[1:a]loudnorm=I=-14:TP=-1.5[a]']
-    cmd += ['-map', '0:v', '-map', '[a]', '-ar', '44100', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
-            '-t', str(film.n / FPS), '-movflags', '+faststart', mp4]
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', bed, '-ar', '44100', '-ac', '2', raw_mix], check=True)
+    # 2-pass loudnorm so integrated loudness reliably hits -14.0 LUFS
+    p1 = subprocess.run([
+        'ffmpeg', '-hide_banner', '-i', raw_mix, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=7:print_format=json', '-f', 'null', '-'
+    ], capture_output=True, text=True, check=True)
+    m = re.search(r'\{[^{}]*"input_i"[^{}]*\}', p1.stderr, re.S)
+    ln_af = 'loudnorm=I=-14:TP=-1.5:LRA=7'
+    if m:
+        st_ = json.loads(m.group(0))
+        ln_af = (f"loudnorm=I=-14:TP=-1.5:LRA=7:measured_I={st_['input_i']}:measured_TP={st_['input_tp']}:"
+                 f"measured_LRA={st_['input_lra']}:measured_thresh={st_['input_thresh']}:offset={st_['target_offset']}:linear=true")
+    cmd = ['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', listing, '-i', raw_mix,
+           '-af', ln_af, '-map', '0:v', '-map', '1:a', '-ar', '44100', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
+           '-t', str(film.n / FPS), '-movflags', '+faststart', mp4]
     subprocess.run(cmd, check=True)
     for p in parts:
         os.remove(p)
         os.remove(p[:-5] + '.mp4')
     os.remove(bed)
+    os.remove(raw_mix)
     os.remove(listing)
     report = film.finish_report()
     report['engine'] = 'paper-cutout-studio'
