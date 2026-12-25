@@ -84,7 +84,7 @@
    "actors": [
     {
      "id": "beta",
-     "x": 300,
+     "x": 270,
      "y": 1380,
      "scale": 0.92,
      "expr": "happy",
@@ -92,7 +92,7 @@
     },
     {
      "id": "papa",
-     "x": 775,
+     "x": 790,
      "y": 1370,
      "scale": 1.0,
      "face": "left",
@@ -450,8 +450,8 @@
    "actors": [
     {
      "id": "beta",
-     "x": 260,
-     "walk_to": 310,
+     "x": 235,
+     "walk_to": 275,
      "walk_time": [0.0, 1.5],
      "y": 1380,
      "scale": 0.92,
@@ -461,7 +461,7 @@
     },
     {
      "id": "papa",
-     "x": 795,
+     "x": 805,
      "y": 1370,
      "scale": 1.0,
      "face": "left",
@@ -523,7 +523,7 @@
    "actors": [
     {
      "id": "beta",
-     "x": 310,
+     "x": 285,
      "y": 1380,
      "scale": 0.94,
      "expr": "happy",
@@ -532,7 +532,7 @@
     },
     {
      "id": "papa",
-     "x": 775,
+     "x": 785,
      "y": 1370,
      "scale": 1.0,
      "face": "left",
@@ -560,7 +560,7 @@
    "actors": [
     {
      "id": "beta",
-     "x": 295,
+     "x": 270,
      "y": 1380,
      "scale": 0.94,
      "expr": "neutral",
@@ -568,7 +568,7 @@
     },
     {
      "id": "papa",
-     "x": 770,
+     "x": 790,
      "y": 1370,
      "scale": 1.0,
      "face": "left",
@@ -594,7 +594,7 @@
    "actors": [
     {
      "id": "beta",
-     "x": 310,
+     "x": 285,
      "y": 1380,
      "scale": 0.95,
      "expr": "neutral",
@@ -602,7 +602,7 @@
     },
     {
      "id": "papa",
-     "x": 775,
+     "x": 790,
      "y": 1370,
      "scale": 1.0,
      "face": "left",
@@ -628,7 +628,7 @@
    "actors": [
     {
      "id": "beta",
-     "x": 300,
+     "x": 270,
      "y": 1380,
      "scale": 0.94,
      "expr": "sad",
@@ -636,7 +636,7 @@
     },
     {
      "id": "papa",
-     "x": 770,
+     "x": 790,
      "y": 1370,
      "scale": 1.0,
      "face": "left",
@@ -786,23 +786,23 @@
    "actors": [
     {
      "id": "papa",
-     "x": 350,
+     "x": 330,
      "y": 1370,
      "scale": 1.0,
      "expr": "laugh",
      "tears": true,
      "hold": "parchi_phone",
-     "gestures": [[0.4, "hold"], [1.8, "reach"]]
+     "gestures": [[0.4, "hold"], [1.8, "both_up"]]
     },
     {
      "id": "beta",
-     "x": 730,
+     "x": 740,
      "y": 1380,
      "scale": 0.95,
      "face": "left",
      "expr": "laugh",
      "hold": "new_iphone",
-     "gestures": [[0.4, "reach"], [1.8, "both_up"]]
+     "gestures": [[0.4, "hold"], [1.8, "both_up"]]
     }
    ],
    "lines": [
