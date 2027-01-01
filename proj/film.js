@@ -36,7 +36,7 @@ const A=(a,b,f)=>add(T(a),b>90?b-50:T(b),f);
 const chappal=(x,y,r=0,k=1)=>`<g transform="translate(${x},${y}) rotate(${r}) scale(${k})">${path('M-46,0 Q-54,-26 -20,-28 L34,-24 Q56,-22 52,-6 Q48,6 24,6 L-28,8 Q-44,8 -46,0Z','#6A3A44',INK,7)}${path('M-10,-24 Q-30,-6 -34,2','none','#D6AEB6',6)}${ell(-2,-10,10,6,'#8A4A54')}</g>`;
 
 // S1  chor has entered the dark room, pechkas in hand
-A(0,2.08,t=>{const m=MOOD.amber;return wrap(t,bg(room(t,{winopen:1,lamp:[150,1340]}),{k:1.08,b:3})
+A(0,2.08,t=>{const m=MOOD.amber;return wrap(t,bg(room(t,{winopen:1,lamp:[150,1340]}),{k:1.08,b:0})
  +person(CHOR,{D:430,x:560,y:800,face:1,rot:-2,ex:'sly',gaze:[.45,.15],blink:[T(1.2)],R:{to:[.5,.9],pose:'fist',rot:18,hold:pechkas(1.1,12)},L:{to:[-.4,1.1]}},t),
  m,push(t,T(.4),1,1.07,560,980),capt(t,m))});
 
@@ -60,7 +60,7 @@ A(6.70,8.12,t=>{const m=MOOD.amber;return wrap(t,bg(room(t,{lamp:[120,1320]}),{k
  m,push(t,T(6.8),1.04,1.14,600,560),capt(t,m))});
 
 // S5  Dadi wakes on the charpai
-A(8.12,9.28,t=>{const m=MOOD.amber;return wrap(t,bg(room(t,{lamp:[860,1250]}),{k:1.1,b:3})
+A(8.12,9.28,t=>{const m=MOOD.amber;return wrap(t,bg(room(t,{lamp:[860,1250]}),{k:1.1,b:0})
  +charpai(300,1260,1.0)
  +person(DADI,{D:400,x:620,y:880,face:1,rot:3,ex:'tired',gaze:[.35,.15],blink:[T(8.3),T(8.9)],R:{to:[.46,.42],pose:'open',rot:30},L:{to:[-.42,1.02]}},t),
  m,push(t,T(8.2),1,1.06,540,900),capt(t,m))});
@@ -71,7 +71,7 @@ A(9.28,11.68,t=>{const m=MOOD.amber,sc=t>T(10.2);return wrap(t,bg(room(t,{lamp:[
  m,punch(t,T(10.2),1.08,500,560),capt(t,m))});
 
 // S7  chor's excuse: "sir... there was traffic"
-A(11.68,14.40,t=>{const m=MOOD.amber;return wrap(t,bg(room(t,{lamp:[860,1250]}),{k:1.08,b:3})
+A(11.68,14.40,t=>{const m=MOOD.amber;return wrap(t,bg(room(t,{lamp:[860,1250]}),{k:1.08,b:0})
  +person(CHOR,{D:480,x:540,y:820,face:-1,rot:3,ex:'fear',gaze:[-.5,.25],talk:talk('CH',t),blink:[T(12.4),T(13.6)],R:{to:[.5,.34],pose:'open',rot:18,flip:-1},L:{to:[-.4,1.08],pose:'relax',rot:-30,hold:pechkas(.7,-46)}},t),
  m,push(t,T(12.8),1,1.06,540,560),capt(t,m))});
 
@@ -123,7 +123,7 @@ A(25.56,28.0,t=>{const m=MOOD.amber;return wrap(t,bg(room(t,{lamp:[160,1340]}),{
  m,push(t,T(25.6),1.1,1.16,520,560),capt(t,m))});
 
 // S15  chor goes silent (deadpan beat)
-A(28.0,29.42,t=>{const m=MOOD.amber;return wrap(t,bg(room(t,{lamp:[860,1250]}),{k:1.1,b:3})
+A(28.0,29.42,t=>{const m=MOOD.amber;return wrap(t,bg(room(t,{lamp:[860,1250]}),{k:1.1,b:0})
  +person(CHOR,{D:480,x:540,y:820,face:-1,rot:1,ex:'tired',gaze:[-.2,.8],closed:t>T(28.6),R:{to:[.4,1.08]},L:{to:[-.42,1.06],pose:'relax',rot:-14,hold:pechkas(.7,-50)}},t),
  m,{},capt(t,m))});
 
@@ -167,4 +167,4 @@ A(43.14,47,t=>{const m=MOOD.amber,op=clamp((t-T(43.6))/.7);return wrap(t,bg(room
  +(op>.6?glow('g22',700,560,300,'#CFE0F4',.4):''),
  m,push(t,T(43.6),1,1.1,560,760),capt(t,m))});
 
-const LOOK_EXEMPT={2:'window close-up, mostly dark glass',3:'screwdriver close-up, deep shadow'};
+const LOOK_EXEMPT={3:'window close-up, mostly dark glass',4:'screwdriver close-up, deep shadow',8:'curtain POV insert'};

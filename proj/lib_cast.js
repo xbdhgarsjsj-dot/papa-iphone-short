@@ -26,8 +26,12 @@ const CHOR={...GUDDU_A,name:'CH',skin:'#EAD3B2',skinShade:'#CE9E74',rim:'#E7C38A
    +path(pth(D,f,['M',[-.4,-.4],'Q',[0,-.58],[.38,-.42]]),'none','#4A4252',D*.014)
    +[[-.18,.12],[0,.14],[.18,.12]].map(p=>ell(p[0]*D*f,p[1]*D,.006*D,.006*D,'#9A8F78')).join(''),  // stubble dots
  body:(D,x,y)=>shirt(D,x,y,['#3A3340','#4A4252','#241F2A'],{a:.2,b:.15,x:(a,b,H)=>
-     line([[0,.08*D],[0,H*.95]],D*.012,'#1E1826')
-   +[.3,.5,.7].map(q=>ell(.02*D,q*H,.012*D,.012*D,'#6A6274')).join('')
+     line([[0,.08*D],[0,H*.95]],D*.014,'#1E1826')
+   +[.26,.44].map(q=>ell(.02*D,q*H,.014*D,.014*D,'#7A7284')).join('')
+   +path(`M${-.14*D},${.3*H} h${.11*D} v${.13*D} h${-.11*D}Z`,'none','#1E1826',D*.011)
+   +path(`M${.04*D},${.3*H} h${.11*D} v${.13*D} h${-.11*D}Z`,'none','#1E1826',D*.011)
+   +[.56,.72,.86].map(q=>line([[-lerp(a,b,q)*.92,q*H],[lerp(a,b,q)*.92,q*H-.012*D]],D*.011,'#1C1624','opacity=".75"')).join('')
+   +[-1,1].map(s=>line([[s*.06*D,.04*D],[s*.17*D,.2*H]],D*.01,'#1C1624','opacity=".6"')).join('')
    +collar(D,'#4A4252')})};
 
 // BITTU — the little boy. Spiky dark hair, blue striped tee. Code BI.

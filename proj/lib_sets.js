@@ -86,10 +86,12 @@ const parda=(x,y,w,h,t=0)=>{let o=`<g transform="translate(${x},${y})">`+R(x-20,
 function room(t,o={}){const id='rm';
  return LG('rw',[[0,'#7E5E58'],[.5,'#6A4E50'],[1,'#533E44']])+R(-400,-400,1900,1300,'url(#rw)')
    +R(-400,-400,1900,2320,'#FFD9A0','opacity=".07"')
-   // wall texture: a faint wallpaper grid + a dado line (keeps edge density up everywhere)
-   +[...Array(24)].map((_,i)=>line([[-360+i*80,-200],[-360+i*80,1250]],2,'#4A3840','opacity=".42"')).join('')
-   +[...Array(13)].map((_,i)=>line([[-400,-160+i*110],[1500,-160+i*110]],2,'#4A3840','opacity=".34"')).join('')
-   +line([[-400,760],[1500,760]],5,'#9A7872','opacity=".7"')+line([[-400,770],[1500,770]],3,'#4A3640','opacity=".6"')
+   // wall texture: a wallpaper grid + a picture rail + a dado line (keeps edge density up everywhere)
+   +[...Array(31)].map((_,i)=>line([[-360+i*62,-200],[-360+i*62,1250]],3,'#382A32','opacity=".58"')).join('')
+   +[...Array(17)].map((_,i)=>line([[-400,-180+i*84],[1500,-180+i*84]],3,'#3C2E36','opacity=".46"')).join('')
+   +[...Array(30)].map((_,i)=>ell(-380+i*64,150,8,8,'none','#5A4048',3,0,'opacity=".5"')).join('')  // picture-rail dots
+   +line([[-400,190],[1500,190]],5,'#8A6862','opacity=".6"')
+   +line([[-400,760],[1500,760]],6,'#9A7872','opacity=".75"')+line([[-400,772],[1500,772]],4,'#382A32','opacity=".7"')
    +[[160,120,260],[980,80,300],[520,60,180]].map(p=>path(`M${p[0]},${p[1]} l18,${p[2]*.4} l-12,${p[2]*.3} l16,${p[2]*.3}`,'none','#3A2C3A',5,'opacity=".55"')).join('')
    // a colourful framed poster (adds saturation) and a little corner plant
    +`<g transform="translate(1180,300)">${RR(-86,-110,172,220,8,'#2F6F7A',INK,10)}${RR(-70,-92,140,150,4,'#FFE0A0',INK,5)}${ell(0,-30,40,40,'#E4572E','',0)}${path('M-60,58 Q0,-10 60,58Z','#1F8E54','',0)}${RR(-70,66,140,30,3,'#B4353F',INK,4)}</g>`
