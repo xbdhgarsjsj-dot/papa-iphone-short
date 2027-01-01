@@ -1,0 +1,14 @@
+{
+  "neutral": "listening, thinking",
+  "angry": "scolding",
+  "shout": "shouting",
+  "smug": "winning, teasing",
+  "shock": "sudden news",
+  "fear": "caught",
+  "plead": "asking, hurt",
+  "soft": "love, relief",
+  "think": "remembering, planning",
+  "greedy": "wants something",
+  "sly": "hiding something",
+  "tired": "sad, defeated"
+}
