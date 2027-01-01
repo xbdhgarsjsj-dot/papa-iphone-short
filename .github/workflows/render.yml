@@ -12,7 +12,8 @@ jobs:
     env: {VIDEO_PROJECT: proj}
     steps:
       - uses: actions/checkout@v4
-      - run: pip install playwright && python -m playwright install --with-deps chromium && (which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg))
+      - run: |
+          for n in 1 2 3; do timeout 240 bash -c 'pip install playwright && python -m playwright install --with-deps chromium && (which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg))' && exit 0; echo "retry $n"; sudo pkill apt-get || true; done; exit 1
       - run: |
           N=$(python -c "import sys;sys.path.insert(0,'scripts/engine');import render;print(render.frames())")
           A=$(python -c "print(round($N*${{ matrix.i }}/20))"); B=$(python -c "print(round($N*(${{ matrix.i }}+1)/20))")
