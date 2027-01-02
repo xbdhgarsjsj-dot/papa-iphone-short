@@ -1,0 +1,80 @@
+{
+  "note": "Values come from MOOD in scripts/engine/stage.js",
+  "moods": {
+    "amber": {
+      "use": "warm rooms, shop inside",
+      "vignette": "#241532",
+      "vignette_strength": [
+        0.36,
+        0.76
+      ],
+      "tint": "#FFE2B8",
+      "tint_multiply": 0.1,
+      "ray": "#FFE9B8",
+      "gate": "warm"
+    },
+    "home": {
+      "use": "home by day, amber wall or teal repaint",
+      "vignette": "#241532",
+      "vignette_strength": [
+        0.44,
+        0.86
+      ],
+      "tint": "#FFE2B8",
+      "tint_multiply": 0.1,
+      "ray": "#FFE9B8",
+      "gate": "warm"
+    },
+    "gully": {
+      "use": "street at dusk",
+      "vignette": "#0C0F26",
+      "vignette_strength": [
+        0.34,
+        0.76
+      ],
+      "tint": "#C9CEDA",
+      "tint_multiply": 0.16,
+      "ray": "#FFDDA8",
+      "gate": "dusk"
+    },
+    "roof": {
+      "use": "terrace at dusk",
+      "vignette": "#1A1736",
+      "vignette_strength": [
+        0.32,
+        0.74
+      ],
+      "tint": "#E6D3DC",
+      "tint_multiply": 0.14,
+      "ray": "#FFD9B0",
+      "gate": "dusk"
+    },
+    "night": {
+      "use": "store room, trunk, alley, secrets",
+      "vignette": "#0F1028",
+      "vignette_strength": [
+        0.34,
+        0.76
+      ],
+      "tint": "#AEBBDD",
+      "tint_multiply": 0.24,
+      "ray": "#CFE0F4",
+      "gate": "dusk"
+    }
+  },
+  "rays": "5 diagonal, screen, 9 to 10%",
+  "blur_px": {
+    "wide": [
+      0,
+      1
+    ],
+    "medium": [
+      3,
+      4
+    ],
+    "close": [
+      5,
+      9
+    ]
+  }
+}
