@@ -27,7 +27,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {pattern: part-*, merge-multiple: true}
       - run: |
-          which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          for n in 1 2 3; do which ffmpeg && break; timeout 150 bash -c 'sudo apt-get update && sudo apt-get install -y ffmpeg' || sudo pkill apt-get || true; done
           for f in part_*.mp4; do echo "file '$f'"; done > l.txt; test $(wc -l < l.txt) = 20
           ffmpeg -v error -y -f concat -safe 0 -i l.txt -c copy silent.mp4
       - uses: actions/upload-artifact@v4
